@@ -18,9 +18,16 @@ return {
 					"marksman",
 					"bashls",
 					"rust_analyzer",
+					"taplo",
 				},
 				auto_update = false,
 				run_on_start = true,
+			})
+
+			vim.lsp.config("taplo", {
+				cmd = { "taplo", "lsp" },
+				filetypes = { "toml" },
+				root_dir = require("lspconfig").util.root_pattern("Cargo.toml", "taplo.toml", ".git"),
 			})
 
 			vim.lsp.config("lua_ls", {
@@ -28,6 +35,15 @@ return {
 					Lua = {
 						workspace = {
 							library = vim.api.nvim_get_runtime_file("", true),
+						},
+					},
+				},
+			})
+			vim.lsp.config("rust_analyzer", {
+				settings = {
+					["rust-analyzer"] = {
+						cargo = {
+							allFeatures = true,
 						},
 					},
 				},
