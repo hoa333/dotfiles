@@ -125,6 +125,9 @@ keymap = [
 
 	# Goto
 	{ on = [ "g", "h" ],       run = "cd ~",             desc = "Go home" },
+	{ on = [ "g", "w" ],       run = "cd ~/OneDrive/Business/data_import_goods/",             desc = "Goto ~/OneDrive/Business/data_import_goods" },
+	{ on = [ "g", "p" ],       run = "cd ~/my-project",             desc = "Goto ~/my-project" },
+	{ on = [ "g", "t" ],       run = "cd ~/tutorial",             desc = "Goto ~/tutorial" },
 	{ on = [ "g", "c" ],       run = "cd ~/.config",     desc = "Goto ~/.config" },
 	{ on = [ "g", "d" ],       run = "cd ~/Downloads",   desc = "Goto ~/Downloads" },
 	{ on = [ "g", "<Space>" ], run = "cd --interactive", desc = "Jump interactively" },
