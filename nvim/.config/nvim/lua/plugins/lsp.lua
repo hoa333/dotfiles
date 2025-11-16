@@ -7,7 +7,15 @@ return {
 			"WhoIsSethDaniel/mason-tool-installer.nvim",
 		},
 		config = function()
-			require("mason").setup()
+			require("mason").setup({
+				ui = {
+					icons = {
+						package_installed = "✓",
+						package_pending = "➜",
+						package_uninstalled = "✗",
+					},
+				},
+			})
 			require("mason-lspconfig").setup()
 			require("mason-tool-installer").setup({
 				ensure_installed = {
@@ -19,15 +27,12 @@ return {
 					"bashls",
 					"rust_analyzer",
 					"taplo",
+					"sqls",
+					"pgformatter",
+					"fish_lsp",
 				},
 				auto_update = false,
 				run_on_start = true,
-			})
-
-			vim.lsp.config("taplo", {
-				cmd = { "taplo", "lsp" },
-				filetypes = { "toml" },
-				root_dir = require("lspconfig").util.root_pattern("Cargo.toml", "taplo.toml", ".git"),
 			})
 
 			vim.lsp.config("lua_ls", {
@@ -49,6 +54,24 @@ return {
 				},
 			})
 
+			vim.lsp.config("sqls", {
+				settings = {
+					sqls = {
+						connections = {
+							{
+								driver = "postgres",
+								dataSourceName = "host=127.0.0.1 port=5432 user=postgres password=password dbname=postgres sslmode=disable",
+							},
+						},
+					},
+				},
+			})
+
+			vim.lsp.config("taplo", {
+				cmd = { "taplo", "lsp", "stdio" },
+				root_markers = { "Cargo.toml", ".git" },
+			})
+
 			vim.api.nvim_create_autocmd("LspAttach", {
 				group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 				callback = function(ev)
@@ -57,14 +80,8 @@ return {
 					vim.keymap.set("n", "<leader><space>", vim.lsp.buf.hover, opts)
 					vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
 					vim.keymap.set("n", "<leader>D", vim.lsp.buf.type_definition, opts)
-					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
 					vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-
-					vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
-					vim.keymap.set("n", "<leader>f", function()
-						vim.lsp.buf.format({ timeout_ms = 10000 })
-					end)
-
+					vim.keymap.set({ "n", "v" }, "<leader>ta", vim.lsp.buf.code_action, opts)
 					vim.keymap.set("n", "<leader>d", function()
 						vim.diagnostic.open_float({
 							border = "rounded",
